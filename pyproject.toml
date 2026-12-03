@@ -1,0 +1,21 @@
+[build-system]                        # como empacotar o projeto (necessário para instalar a pasta src/)
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]                             # quem é o projeto
+name = "uptime-monitor"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []                     # o que o serviço precisa para rodar; vazio por enquanto
+
+[project.optional-dependencies]       # o que só quem desenvolve precisa
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[tool.pytest.ini_options]             # configuração do pytest
+testpaths = ["tests"]
+
+[tool.ruff.lint]                      # configuração do lint
+select = ["E", "F", "I", "B", "S"]    # erros, imports, bugs comuns e S = regras de segurança
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]                  # libera o assert nos testes
