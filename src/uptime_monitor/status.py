@@ -12,6 +12,6 @@ def classify(status_code: int) -> str:
     """
     if not MIN_HTTP_STATUS <= status_code <= MAX_HTTP_STATUS:
         raise ValueError(f"código HTTP inválido: {status_code}")
-    if 200 <= status_code <= 399:
+    if 200 <= status_code < 399:
         return "up"
     return "down"
