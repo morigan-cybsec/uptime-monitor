@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]                             # quem é o projeto
 name = "uptime-monitor"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.14"
-dependencies = []                     # o que o serviço precisa para rodar; vazio por enquanto
+dependencies = ["fastapi", "uvicorn"]                     # o que o serviço precisa para rodar; vazio por enquanto
 
 [project.optional-dependencies]       # o que só quem desenvolve precisa
-dev = ["pytest", "pytest-cov", "ruff"]
+dev = ["pytest", "pytest-cov", "ruff", "httpx2"]
 
 [tool.pytest.ini_options]             # configuração do pytest
 testpaths = ["tests"]
