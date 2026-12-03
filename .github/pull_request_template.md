@@ -31,6 +31,7 @@
 - [ ] Entrada de fora (config, usuário, resposta HTTP) é validada antes de ser usada
 - [ ] Permissões no mínimo necessário (workflow, token, credenciais)
 - [ ] Actions de terceiros fixadas pelo SHA
+- [ ] Autorização checada no servidor/código, nunca só na interface ou no prompt
 
 ### Versão
 - [ ] O tipo no título bate com o efeito em quem usa
