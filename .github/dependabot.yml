@@ -36,5 +36,18 @@ updates:
         update-types:
           - "version-update:semver-major"
           - "version-update:semver-minor"
-  # pip entra no PR do lockfile: hoje o pyproject não fixa versões,
-  # então não há nada para o Dependabot atualizar.
+
+  # Lockfiles (requirements*.txt) gerados pelo pip-compile a partir do pyproject.toml.
+  # O Dependabot atualiza a versão e os hashes juntos.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "build"
+    groups:
+      python-deps:
+        patterns:
+          - "*"

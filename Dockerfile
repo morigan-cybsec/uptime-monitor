@@ -12,17 +12,17 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 WORKDIR /app
 
-# Camada das dependências: depende só do pyproject.toml.
-# O pacote "vazio" existe só para o pip conseguir resolver as dependências
-# sem o código; assim, mudar o código NÃO invalida esta camada.
-COPY pyproject.toml ./
-RUN mkdir -p src/uptime_monitor \
-    && touch src/uptime_monitor/__init__.py \
-    && pip install .
+# Camada das dependências: depende só do lockfile.
+# --require-hashes: o pip recusa qualquer pacote cujo hash não bata com o lockfile.
+# Mudar o código (ou a versão no pyproject) NÃO invalida esta camada.
+COPY requirements.txt ./
+RUN pip install --require-hashes -r requirements.txt
 
 # Camada do código: muda sempre, fica por último.
+# --no-deps: as dependências já vieram do lockfile; aqui entra só o pacote.
+COPY pyproject.toml ./
 COPY src/ src/
-RUN pip install --no-deps --force-reinstall .
+RUN pip install --no-deps .
 
 # ============================================================
 # Etapa 2: runtime. Só o que a execução precisa.
