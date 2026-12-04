@@ -56,7 +56,7 @@ jobs:
       - name: Sobe o contêiner
         run: docker run -d --name uptime-monitor -p 8000:8000 uptime-monitor:ci
       - name: Smoke test do /health
-        run: curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
+        run: curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
       - name: Contêiner não roda como root
         run: test "$(docker exec uptime-monitor id -u)" != "0"
       - name: Digest da imagem base e tamanho da imagem
