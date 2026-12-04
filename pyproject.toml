@@ -1,5 +1,5 @@
 [build-system]                        # como empacotar o projeto (necessário para instalar a pasta src/)
-requires = ["setuptools>=61"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]                             # quem é o projeto
