@@ -43,3 +43,26 @@ jobs:
           python-version: "3.14"
       - run: python -m pip install -e ".[dev]"
       - run: python -m pytest --cov=uptime_monitor --cov-report=term-missing
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build da imagem
+        run: docker build -t uptime-monitor:ci .
+      - name: Sobe o contêiner
+        run: docker run -d --name uptime-monitor -p 8000:8000 uptime-monitor:ci
+      - name: Smoke test do /health
+        run: curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health
+      - name: Contêiner não roda como root
+        run: test "$(docker exec uptime-monitor id -u)" != "0"
+      - name: Digest da imagem base e tamanho da imagem
+        run: |
+          docker buildx imagetools inspect python:3.14-slim
+          docker image ls uptime-monitor:ci
+      - name: Logs do contêiner (só se algo falhar)
+        if: failure()
+        run: docker logs uptime-monitor

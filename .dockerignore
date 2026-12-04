@@ -1,0 +1,12 @@
+# Nada disso deve entrar na imagem, mesmo que alguém use COPY . . no futuro.
+.git
+.github
+.venv
+.env
+.env.*
+tests
+**/__pycache__
+*.egg-info
+.pytest_cache
+.ruff_cache
+.coverage
