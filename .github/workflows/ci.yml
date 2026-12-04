@@ -61,7 +61,7 @@ jobs:
         run: test "$(docker exec uptime-monitor id -u)" != "0"
       - name: Digest da imagem base e tamanho da imagem
         run: |
-          docker image inspect --format '{{index .RepoDigests 0}}' python:3.14-slim
+          docker buildx imagetools inspect python:3.14-slim
           docker image ls uptime-monitor:ci
       - name: Logs do contêiner (só se algo falhar)
         if: failure()
