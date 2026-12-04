@@ -6,11 +6,17 @@ build-backend = "setuptools.build_meta"
 name = "uptime-monitor"
 version = "0.2.1"
 requires-python = ">=3.14"
-# opentelemetry-api 1.46 quebrou o fastapi 0.165.1 (get_logger). Remover no PR do lockfile.
+# opentelemetry-api 1.46 quebrou o fastapi 0.165.1 (get_logger). O lockfile congela o que é
+# instalado; este limite registra a incompatibilidade. Remover quando o fastapi corrigir.
 dependencies = ["fastapi", "uvicorn", "opentelemetry-api<1.46"]
 
 [project.optional-dependencies]       # o que só quem desenvolve precisa
 dev = ["pytest", "pytest-cov", "ruff", "httpx2"]
+
+[tool.pip-tools]                      # opções fixas do pip-compile (lockfiles)
+generate-hashes = true                # cada pacote com hash: o pip recusa arquivo adulterado
+strip-extras = true
+allow-unsafe = true                   # trava também pip/setuptools se aparecerem na árvore
 
 [tool.pytest.ini_options]             # configuração do pytest
 testpaths = ["tests"]
