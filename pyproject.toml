@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]                             # quem é o projeto
 name = "uptime-monitor"
-version = "0.4.0"
+version = "0.5.0"
 requires-python = ">=3.14"
 # opentelemetry-api 1.46 quebrou o fastapi 0.165.1 (get_logger). O lockfile congela o que é
 # instalado; este limite registra a incompatibilidade. Remover quando o fastapi corrigir.

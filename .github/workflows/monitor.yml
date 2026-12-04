@@ -1,0 +1,35 @@
+name: Monitor
+
+on:
+  # A cada 15 minutos, fora do minuto 0: o agendamento do GitHub atrasa nos
+  # horários cheios, quando quase todo mundo agenda.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+# Só lê o repositório. Os resultados vão para o resumo do run, sem escrever nada.
+permissions:
+  contents: read
+
+# Um run por vez; se um atrasar, o próximo espera em vez de cancelar o anterior.
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      # Só dependências de execução, travadas e conferidas por hash.
+      - run: python -m pip install --require-hashes -r requirements.txt
+      - run: python -m pip install --no-deps .
+      # Código 1 (algum alvo down/blocked) deixa o run vermelho e gera aviso por e-mail.
+      - name: Checa os alvos
+        run: python -m uptime_monitor --config targets.toml --output results.jsonl --summary "$GITHUB_STEP_SUMMARY"
