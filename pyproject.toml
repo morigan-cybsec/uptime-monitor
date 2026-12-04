@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]                             # quem é o projeto
 name = "uptime-monitor"
-version = "0.2.0"
+version = "0.2.1"
 requires-python = ">=3.14"
-dependencies = ["fastapi", "uvicorn"]                     # o que o serviço precisa para rodar; vazio por enquanto
+# opentelemetry-api 1.46 quebrou o fastapi 0.165.1 (get_logger). Remover no PR do lockfile.
+dependencies = ["fastapi", "uvicorn", "opentelemetry-api<1.46"]
 
 [project.optional-dependencies]       # o que só quem desenvolve precisa
 dev = ["pytest", "pytest-cov", "ruff", "httpx2"]
