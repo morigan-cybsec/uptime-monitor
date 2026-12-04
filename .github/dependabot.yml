@@ -1,0 +1,34 @@
+version: 2
+updates:
+  # Actions estão fixadas por SHA no ci.yml. O Dependabot propõe o SHA novo
+  # e atualiza o comentário "# vX.Y.Z" ao lado.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Espera 7 dias após o lançamento antes de propor: versão maliciosa
+    # costuma ser descoberta e retirada nesse intervalo (caso tj-actions).
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "ci"
+    # Um PR só para todas as actions, em vez de um por action.
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # Imagem base fixada por digest no Dockerfile. O digest congela também os
+  # patches de segurança; o Dependabot propõe o digest novo toda semana.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Prazo menor que o das actions: aqui o atraso custa patch de segurança.
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: "build"
+
+  # pip entra no PR do lockfile: hoje o pyproject não fixa versões,
+  # então não há nada para o Dependabot atualizar.
