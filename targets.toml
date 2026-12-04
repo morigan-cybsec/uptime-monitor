@@ -1,0 +1,18 @@
+# Alvos do uptime-monitor.
+# Este arquivo é público (repositório público): só URLs que já são públicas.
+# Nada de IP da VPS, painel de admin ou rota interna.
+
+# Domínios autorizados. Cada um cobre ele mesmo e os subdomínios.
+allowed_domains = ["osmio.tech"]
+
+[[targets]]
+name = "quasar"
+url = "https://demoquasar.osmio.tech/"
+
+[[targets]]
+name = "flux"
+url = "https://demoflux.osmio.tech/"
+
+[[targets]]
+name = "algory"
+url = "https://algory.osmio.tech/"
