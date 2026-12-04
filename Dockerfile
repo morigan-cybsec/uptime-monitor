@@ -1,7 +1,7 @@
 # ============================================================
 # Etapa 1: builder. Tem tudo que a construção precisa.
 # ============================================================
-FROM python:3.14-slim AS builder
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS builder
 
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
@@ -28,7 +28,7 @@ RUN pip install --no-deps --force-reinstall .
 # Etapa 2: runtime. Só o que a execução precisa.
 # Mesma família (slim) do builder: pacotes compilados continuam compatíveis.
 # ============================================================
-FROM python:3.14-slim
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
