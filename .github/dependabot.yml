@@ -29,6 +29,12 @@ updates:
       default-days: 3
     commit-message:
       prefix: "build"
-
+    # Só digest novo da mesma versão (patches). Trocar a versão do Python
+    # é decisão de projeto: CI, imagem e requires-python mudam juntos, em PR próprio.
+    ignore:
+      - dependency-name: "python"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
   # pip entra no PR do lockfile: hoje o pyproject não fixa versões,
   # então não há nada para o Dependabot atualizar.
