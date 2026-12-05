@@ -1,0 +1,3 @@
+{"checked_at": "2026-12-05T04:16:17+00:00", "origin": "github-actions", "name": "quasar", "url": "https://demoquasar.osmio.tech/", "final_url": "https://demoquasar.osmio.tech/", "status": "up", "http_status": 200, "elapsed_ms": 120, "reason": ""}
+{"checked_at": "2026-12-05T04:16:17+00:00", "origin": "github-actions", "name": "flux", "url": "https://demoflux.osmio.tech/", "final_url": "https://demoflux.osmio.tech/", "status": "up", "http_status": 200, "elapsed_ms": 111, "reason": ""}
+{"checked_at": "2026-12-05T04:16:17+00:00", "origin": "github-actions", "name": "algory", "url": "https://algory.osmio.tech/", "final_url": "https://algory.osmio.tech/", "status": "up", "http_status": 200, "elapsed_ms": 311, "reason": ""}
