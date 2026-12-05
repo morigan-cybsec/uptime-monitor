@@ -100,6 +100,13 @@ def test_run_all_returns_one_record_per_target():
         ("flux", "down", 503),
     ]
     assert records[0]["checked_at"] == "2026-12-04T22:00:00+00:00"
+    assert records[0]["origin"] == "local"
+
+
+def test_run_all_records_the_origin():
+    client = mock_client({"demoquasar.osmio.tech": 200, "demoflux.osmio.tech": 200})
+    records = run_all(CONFIG, client, public_resolver, fixed_clock, origin="ci")
+    assert {record["origin"] for record in records} == {"ci"}
 
 
 def test_to_markdown_has_one_row_per_record():
@@ -127,7 +134,7 @@ def test_to_markdown_has_one_row_per_record():
 # --- linha de comando --------------------------------------------------------
 
 
-def run_main(monkeypatch, tmp_path, statuses):
+def run_main(monkeypatch, tmp_path, statuses, extra_args=()):
     config = write(
         tmp_path,
         'allowed_domains = ["osmio.tech"]\n'
@@ -138,6 +145,7 @@ def run_main(monkeypatch, tmp_path, statuses):
     output, summary = tmp_path / "results.jsonl", tmp_path / "summary.md"
     code = runner.main(
         ["--config", str(config), "--output", str(output), "--summary", str(summary)]
+        + list(extra_args)
     )
     return code, output, summary
 
@@ -150,6 +158,16 @@ def test_main_returns_0_when_all_up(monkeypatch, tmp_path):
     record = json.loads(output.read_text(encoding="utf-8"))
     assert record["status"] == "up"
     assert "| quasar | up | 200 |" in summary.read_text(encoding="utf-8")
+
+
+def test_main_passes_origin_to_records(monkeypatch, tmp_path):
+    _, output, _ = run_main(
+        monkeypatch,
+        tmp_path,
+        {"demoquasar.osmio.tech": 200},
+        extra_args=["--origin", "github-actions"],
+    )
+    assert json.loads(output.read_text(encoding="utf-8"))["origin"] == "github-actions"
 
 
 def test_main_returns_1_when_any_target_is_down(monkeypatch, tmp_path):

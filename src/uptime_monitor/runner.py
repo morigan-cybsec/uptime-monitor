@@ -1,7 +1,7 @@
 """Roda o check em todos os alvos de um arquivo de configuração.
 
 Uso: python -m uptime_monitor --config targets.toml [--output results.jsonl]
-                              [--summary arquivo.md]
+                              [--summary arquivo.md] [--origin github-actions]
 
 Saída: uma linha JSON por alvo (JSON Lines), no terminal e, se pedido, num arquivo.
 Código de saída: 0 se todos estão "up"; 1 se algum está "down" ou "blocked".
@@ -66,8 +66,13 @@ def run_all(
     client: httpx.Client,
     resolver: Resolver = resolve,
     now: Clock = lambda: datetime.now(UTC),
+    origin: str = "local",
 ) -> list[dict]:
-    """Checa cada alvo e devolve um registro por alvo, com o horário em UTC."""
+    """Checa cada alvo e devolve um registro por alvo, com o horário em UTC.
+
+    origin diz de onde a medição saiu: o tempo de resposta depende do caminho de
+    rede, então o painel só compara medições da mesma origem.
+    """
     records = []
     for target in config.targets:
         checked_at = now().isoformat(timespec="seconds")
@@ -75,6 +80,7 @@ def run_all(
         records.append(
             {
                 "checked_at": checked_at,
+                "origin": origin,
                 "name": target.name,
                 "url": target.url,
                 "final_url": result.url,
@@ -107,11 +113,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", type=Path, default=Path("targets.toml"))
     parser.add_argument("--output", type=Path, help="grava os resultados (JSON Lines)")
     parser.add_argument("--summary", type=Path, help="acrescenta tabela Markdown")
+    parser.add_argument("--origin", default="local", help="de onde a medição sai")
     args = parser.parse_args(argv)
 
     config = load_config(args.config)
     with make_client() as client:
-        records = run_all(config, client, resolve)
+        records = run_all(config, client, resolve, origin=args.origin)
 
     lines = [json.dumps(record, ensure_ascii=False) for record in records]
     print("\n".join(lines))
