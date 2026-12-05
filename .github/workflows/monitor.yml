@@ -7,19 +7,23 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
-# Só lê o repositório. Os resultados vão para o resumo do run, sem escrever nada.
+# Padrão para todos os jobs: só leitura. O job "save" pede escrita só para ele.
 permissions:
   contents: read
 
 # Um run por vez; se um atrasar, o próximo espera em vez de cancelar o anterior.
+# Também evita dois runs fazendo push na branch data ao mesmo tempo.
 concurrency:
   group: monitor
   cancel-in-progress: false
 
 jobs:
+  # Job 1: roda código de terceiros (dependências), então NÃO tem permissão de escrita.
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      results: ${{ steps.run.outputs.results }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,5 +35,47 @@ jobs:
       - run: python -m pip install --require-hashes -r requirements.txt
       - run: python -m pip install --no-deps .
       # Código 1 (algum alvo down/blocked) deixa o run vermelho e gera aviso por e-mail.
+      # Os resultados saem como output do job mesmo quando o código é 1.
       - name: Checa os alvos
-        run: python -m uptime_monitor --config targets.toml --output results.jsonl --summary "$GITHUB_STEP_SUMMARY"
+        id: run
+        run: |
+          set +e
+          python -m uptime_monitor --config targets.toml --output results.jsonl \
+            --summary "$GITHUB_STEP_SUMMARY" --origin github-actions
+          code=$?
+          if [ -f results.jsonl ]; then
+            {
+              echo "results<<EOF_RESULTS"
+              cat results.jsonl
+              echo "EOF_RESULTS"
+            } >> "$GITHUB_OUTPUT"
+          fi
+          exit $code
+
+  # Job 2: só git, nenhuma dependência instalada. É o único com permissão de escrita,
+  # e escreve só na branch data (a main é protegida pelo ruleset).
+  save:
+    needs: check
+    if: ${{ always() && needs.check.outputs.results != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+      # Os resultados entram por variável de ambiente, nunca colados no script com
+      # ${{ }}: o final_url vem de um Location de resposta HTTP, ou seja, de fora.
+      - name: Acrescenta ao histórico do mês
+        env:
+          RESULTS: ${{ needs.check.outputs.results }}
+        run: |
+          mkdir -p history
+          file="history/$(date -u +%Y-%m).jsonl"
+          printf '%s\n' "$RESULTS" >> "$file"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$file"
+          git commit -m "data: monitor run $GITHUB_RUN_ID"
+          git push
