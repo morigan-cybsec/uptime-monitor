@@ -1,0 +1,63 @@
+name: Release
+
+# Release = deploy: cada tag vX.Y.Z publica uma imagem imutável no GHCR.
+# É o evento que o painel conta como "deploy" nas métricas DORA.
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  packages: write # só para publicar no GHCR
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A tag tem que bater com a versão do pyproject: v0.6.0 <-> version = "0.6.0".
+      - name: Confere tag x versão
+        id: version
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME não bate com a versão $version do pyproject.toml"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build da imagem
+        run: docker build -t "$IMAGE:${{ steps.version.outputs.version }}" .
+
+      # Mesmo smoke test do CI, agora conferindo também a versão que a imagem declara.
+      - name: Smoke test
+        run: |
+          docker run -d --name app -p 8000:8000 "$IMAGE:${{ steps.version.outputs.version }}"
+          body=$(curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/health)
+          echo "$body"
+          echo "$body" | grep -q "\"version\":\"${{ steps.version.outputs.version }}\""
+          test "$(docker exec app id -u)" != "0"
+
+      # Token pela entrada padrão (stdin), nunca na linha de comando.
+      - name: Login no GHCR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      # Só a tag da versão: nada de "latest", que muda de conteúdo sem PR.
+      - name: Publica e registra o digest
+        run: |
+          docker push "$IMAGE:${{ steps.version.outputs.version }}"
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:${{ steps.version.outputs.version }}")
+          echo "Publicado: $digest" | tee -a "$GITHUB_STEP_SUMMARY"
