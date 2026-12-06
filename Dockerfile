@@ -42,6 +42,11 @@ COPY --from=builder /opt/venv /opt/venv
 
 USER app
 
+# Metadados mostrados na página do pacote no GHCR.
+LABEL org.opencontainers.image.description="Monitor de disponibilidade com página de status (projeto de estudo de CI/CD)" \
+      org.opencontainers.image.source="https://github.com/morigan-cybsec/uptime-monitor" \
+      org.opencontainers.image.licenses="MIT"
+
 EXPOSE 8000
 
 CMD ["uvicorn", "uptime_monitor.app:app", "--host", "0.0.0.0", "--port", "8000"]
