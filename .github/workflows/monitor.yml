@@ -52,8 +52,9 @@ jobs:
           fi
           exit $code
 
-  # Job 2: só git, nenhuma dependência instalada. É o único com permissão de escrita,
-  # e escreve só na branch data (a main é protegida pelo ruleset).
+  # Job 2: nenhuma dependência de terceiros instalada. É o único com permissão de
+  # escrita, e escreve só na branch data (a main é protegida pelo ruleset).
+  # A branch data é servida pelo GitHub Pages: histórico + página de status.
   save:
     needs: check
     if: ${{ always() && needs.check.outputs.results != '' }}
@@ -65,6 +66,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: data
+      # Código da main numa pasta à parte, sem credencial: só para gerar a página.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
       # Os resultados entram por variável de ambiente, nunca colados no script com
       # ${{ }}: o final_url vem de um Location de resposta HTTP, ou seja, de fora.
       - name: Acrescenta ao histórico do mês
@@ -74,8 +84,20 @@ jobs:
           mkdir -p history
           file="history/$(date -u +%Y-%m).jsonl"
           printf '%s\n' "$RESULTS" >> "$file"
+      # page.py usa só a biblioteca padrão: nada é instalado neste job.
+      - name: Gera a página de status
+        env:
+          PYTHONPATH: app/src
+        run: |
+          python -m uptime_monitor.page --config app/targets.toml \
+            --history history --output index.html
+          cp app/assets/* .
+          touch .nojekyll
+      - name: Publica na branch data
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$file"
+          git add history index.html .nojekyll
+          for asset in app/assets/*; do git add "$(basename "$asset")"; done
           git commit -m "data: monitor run $GITHUB_RUN_ID"
           git push

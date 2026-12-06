@@ -5,6 +5,14 @@
 # Domínios autorizados. Cada um cobre ele mesmo e os subdomínios.
 allowed_domains = ["osmio.tech"]
 
+# Textos da página de status.
+[page]
+title = "Status das demos Osmio"
+description = "Disponibilidade das aplicações de demonstração da Osmio, verificada de fora da VPS a cada ~15 minutos pelo GitHub Actions. Projeto de estudo de CI/CD: uptime-monitor."
+repository = "https://github.com/morigan-cybsec/uptime-monitor"
+# Imagem copiada de assets/ para o lado da página (opcional).
+logo = "logo.svg"
+
 [[targets]]
 name = "quasar"
 url = "https://demoquasar.osmio.tech/"
