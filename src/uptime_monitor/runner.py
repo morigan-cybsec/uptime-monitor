@@ -10,9 +10,7 @@ No Actions, código 1 deixa o run vermelho e o GitHub avisa por e-mail.
 
 import argparse
 import json
-import tomllib
 from collections.abc import Callable
-from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -20,45 +18,11 @@ import httpx2 as httpx
 
 from uptime_monitor.check import Resolver, check, make_client, resolve
 
+# Reexporta: quem já importava a configuração do runner continua funcionando.
+from uptime_monitor.config import Config, Target, load_config  # noqa: F401
+
 # Devolve o "agora". Nos testes entra um relógio fixo.
 Clock = Callable[[], datetime]
-
-
-@dataclass(frozen=True)
-class Target:
-    name: str
-    url: str
-
-
-@dataclass(frozen=True)
-class Config:
-    allowed_domains: list[str]
-    targets: list[Target]
-
-
-def load_config(path: Path) -> Config:
-    """Lê o TOML de alvos. Falha cedo, com mensagem clara, se faltar algo."""
-    with path.open("rb") as file:
-        data = tomllib.load(file)
-
-    allowed = data.get("allowed_domains")
-    if not isinstance(allowed, list) or not allowed:
-        raise ValueError("allowed_domains precisa ser uma lista não vazia")
-
-    targets = []
-    for item in data.get("targets", []):
-        name, url = item.get("name"), item.get("url")
-        if not name or not url:
-            raise ValueError(f"alvo sem name ou url: {item}")
-        targets.append(Target(name=name, url=url))
-    if not targets:
-        raise ValueError("nenhum alvo em [[targets]]")
-
-    names = [target.name for target in targets]
-    if len(names) != len(set(names)):
-        raise ValueError("nomes de alvo repetidos")
-
-    return Config(allowed_domains=allowed, targets=targets)
 
 
 def run_all(
