@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status das demos Osmio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap">
+<style>
+  :root {
+    --bg: #181a1c; --card: #1f2224; --line: #2c3033; --text: #f2efe9;
+    --muted: #8c9196; --red: #bc2a2c; --red-dark: #7e2223; --red-deep: #3a1111;
+    --blue: #09a5be; --blue-light: #52bfd3; --blue-pale: #a0dbe5; --teal-deep: #092732;
+  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: "Sora", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 16px; }
+  header { display: flex; gap: 20px; align-items: center; margin-bottom: 28px;
+           padding-bottom: 24px; border-bottom: 2px solid var(--red); }
+  header img { width: 44px; height: auto; flex: none; }
+  h1 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: .01em; }
+  .description { margin: 6px 0 0; color: var(--muted); line-height: 1.55;
+                 font-weight: 300; }
+  .banner { padding: 16px 20px; border-radius: 6px; font-weight: 600;
+            margin-bottom: 24px; border-left: 4px solid; }
+  .banner.ok { background: var(--teal-deep); color: var(--blue-pale);
+               border-color: var(--blue); }
+  .banner.outage { background: var(--red-deep); color: #f3c9c9;
+                   border-color: var(--red); }
+  .banner.nodata { background: var(--card); color: var(--muted);
+                   border-color: var(--line); }
+  .target { background: var(--card); border: 1px solid var(--line);
+            padding: 18px 20px; border-bottom: none; }
+  .target:first-of-type { border-radius: 6px 6px 0 0; }
+  .target:last-of-type { border-bottom: 1px solid var(--line);
+                         border-radius: 0 0 6px 6px; }
+  .head { display: flex; justify-content: space-between; margin-bottom: 12px; }
+  .head a { color: var(--text); font-weight: 600; text-decoration: none; }
+  .head a:hover { color: var(--blue-light); }
+  .status { font-weight: 400; }
+  .status.up { color: var(--blue-light); } .status.down { color: var(--red); }
+  .status.blocked, .status.nodata { color: var(--muted); }
+  .bars { display: flex; gap: 2px; height: 34px; }
+  .bar { flex: 1; border-radius: 2px; }
+  .bar.ok { background: var(--blue); }
+  .bar.partial { background: var(--red-dark); }
+  .bar.outage { background: var(--red); }
+  .bar.nodata { background: var(--line); }
+  .axis { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px;
+          font-size: .78rem; color: var(--muted); font-weight: 300; }
+  .summary { text-align: center; }
+  .axis > span:first-child, .axis > span:last-child { white-space: nowrap; }
+  .narrow { display: none; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px;
+            font-size: .75rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px;
+              margin-right: 6px; vertical-align: -1px; }
+  footer { margin-top: 28px; font-size: .78rem; color: var(--muted); line-height: 1.6;
+           font-weight: 300; }
+  footer a { color: var(--blue-light); }
+  @media (max-width: 600px) {
+    .bar:nth-child(-n+60) { display: none; }
+    .wide { display: none; } .narrow { display: inline; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="logo.svg" alt="">
+    <div>
+      <h1>Status das demos Osmio</h1>
+      <p class="description">Disponibilidade das aplicações de demonstração da Osmio, verificada de fora da VPS a cada ~15 minutos pelo GitHub Actions. Projeto de estudo de CI/CD: uptime-monitor.</p>
+    </div>
+  </header>
+  <div class="banner ok">Todos os sistemas operacionais</div>
+  
+    <section class="target">
+      <div class="head">
+        <a href="https://demoquasar.osmio.tech/" rel="noopener">quasar</a>
+        <span class="status up">
+          Operacional
+        </span>
+      </div>
+      <div class="bars"><span class="bar nodata" title="08/09/2026: sem dados"></span><span class="bar nodata" title="09/09/2026: sem dados"></span><span class="bar nodata" title="10/09/2026: sem dados"></span><span class="bar nodata" title="11/09/2026: sem dados"></span><span class="bar nodata" title="12/09/2026: sem dados"></span><span class="bar nodata" title="13/09/2026: sem dados"></span><span class="bar nodata" title="14/09/2026: sem dados"></span><span class="bar nodata" title="15/09/2026: sem dados"></span><span class="bar nodata" title="16/09/2026: sem dados"></span><span class="bar nodata" title="17/09/2026: sem dados"></span><span class="bar nodata" title="18/09/2026: sem dados"></span><span class="bar nodata" title="19/09/2026: sem dados"></span><span class="bar nodata" title="20/09/2026: sem dados"></span><span class="bar nodata" title="21/09/2026: sem dados"></span><span class="bar nodata" title="22/09/2026: sem dados"></span><span class="bar nodata" title="23/09/2026: sem dados"></span><span class="bar nodata" title="24/09/2026: sem dados"></span><span class="bar nodata" title="25/09/2026: sem dados"></span><span class="bar nodata" title="26/09/2026: sem dados"></span><span class="bar nodata" title="27/09/2026: sem dados"></span><span class="bar nodata" title="28/09/2026: sem dados"></span><span class="bar nodata" title="29/09/2026: sem dados"></span><span class="bar nodata" title="30/09/2026: sem dados"></span><span class="bar nodata" title="01/10/2026: sem dados"></span><span class="bar nodata" title="02/10/2026: sem dados"></span><span class="bar nodata" title="03/10/2026: sem dados"></span><span class="bar nodata" title="04/10/2026: sem dados"></span><span class="bar nodata" title="05/10/2026: sem dados"></span><span class="bar nodata" title="06/10/2026: sem dados"></span><span class="bar nodata" title="07/10/2026: sem dados"></span><span class="bar nodata" title="08/10/2026: sem dados"></span><span class="bar nodata" title="09/10/2026: sem dados"></span><span class="bar nodata" title="10/10/2026: sem dados"></span><span class="bar nodata" title="11/10/2026: sem dados"></span><span class="bar nodata" title="12/10/2026: sem dados"></span><span class="bar nodata" title="13/10/2026: sem dados"></span><span class="bar nodata" title="14/10/2026: sem dados"></span><span class="bar nodata" title="15/10/2026: sem dados"></span><span class="bar nodata" title="16/10/2026: sem dados"></span><span class="bar nodata" title="17/10/2026: sem dados"></span><span class="bar nodata" title="18/10/2026: sem dados"></span><span class="bar nodata" title="19/10/2026: sem dados"></span><span class="bar nodata" title="20/10/2026: sem dados"></span><span class="bar nodata" title="21/10/2026: sem dados"></span><span class="bar nodata" title="22/10/2026: sem dados"></span><span class="bar nodata" title="23/10/2026: sem dados"></span><span class="bar nodata" title="24/10/2026: sem dados"></span><span class="bar nodata" title="25/10/2026: sem dados"></span><span class="bar nodata" title="26/10/2026: sem dados"></span><span class="bar nodata" title="27/10/2026: sem dados"></span><span class="bar nodata" title="28/10/2026: sem dados"></span><span class="bar nodata" title="29/10/2026: sem dados"></span><span class="bar nodata" title="30/10/2026: sem dados"></span><span class="bar nodata" title="31/10/2026: sem dados"></span><span class="bar nodata" title="01/11/2026: sem dados"></span><span class="bar nodata" title="02/11/2026: sem dados"></span><span class="bar nodata" title="03/11/2026: sem dados"></span><span class="bar nodata" title="04/11/2026: sem dados"></span><span class="bar nodata" title="05/11/2026: sem dados"></span><span class="bar nodata" title="06/11/2026: sem dados"></span><span class="bar nodata" title="07/11/2026: sem dados"></span><span class="bar nodata" title="08/11/2026: sem dados"></span><span class="bar nodata" title="09/11/2026: sem dados"></span><span class="bar nodata" title="10/11/2026: sem dados"></span><span class="bar nodata" title="11/11/2026: sem dados"></span><span class="bar nodata" title="12/11/2026: sem dados"></span><span class="bar nodata" title="13/11/2026: sem dados"></span><span class="bar nodata" title="14/11/2026: sem dados"></span><span class="bar nodata" title="15/11/2026: sem dados"></span><span class="bar nodata" title="16/11/2026: sem dados"></span><span class="bar nodata" title="17/11/2026: sem dados"></span><span class="bar nodata" title="18/11/2026: sem dados"></span><span class="bar nodata" title="19/11/2026: sem dados"></span><span class="bar nodata" title="20/11/2026: sem dados"></span><span class="bar nodata" title="21/11/2026: sem dados"></span><span class="bar nodata" title="22/11/2026: sem dados"></span><span class="bar nodata" title="23/11/2026: sem dados"></span><span class="bar nodata" title="24/11/2026: sem dados"></span><span class="bar nodata" title="25/11/2026: sem dados"></span><span class="bar nodata" title="26/11/2026: sem dados"></span><span class="bar nodata" title="27/11/2026: sem dados"></span><span class="bar nodata" title="28/11/2026: sem dados"></span><span class="bar nodata" title="29/11/2026: sem dados"></span><span class="bar nodata" title="30/11/2026: sem dados"></span><span class="bar nodata" title="01/12/2026: sem dados"></span><span class="bar nodata" title="02/12/2026: sem dados"></span><span class="bar nodata" title="03/12/2026: sem dados"></span><span class="bar nodata" title="04/12/2026: sem dados"></span><span class="bar ok" title="05/12/2026: 100.0 % (4 checks)"></span><span class="bar ok" title="06/12/2026: 100.0 % (4 checks)"></span></div>
+      <div class="axis">
+        <span>
+          <span class="wide">90 dias atrás</span>
+          <span class="narrow">30 dias atrás</span>
+        </span>
+        <span class="summary">100.00 % uptime · mediana 214 ms · última verificação 06/12 20:49 UTC</span>
+        <span>Hoje</span>
+      </div>
+    </section>
+    <section class="target">
+      <div class="head">
+        <a href="https://demoflux.osmio.tech/" rel="noopener">flux</a>
+        <span class="status up">
+          Operacional
+        </span>
+      </div>
+      <div class="bars"><span class="bar nodata" title="08/09/2026: sem dados"></span><span class="bar nodata" title="09/09/2026: sem dados"></span><span class="bar nodata" title="10/09/2026: sem dados"></span><span class="bar nodata" title="11/09/2026: sem dados"></span><span class="bar nodata" title="12/09/2026: sem dados"></span><span class="bar nodata" title="13/09/2026: sem dados"></span><span class="bar nodata" title="14/09/2026: sem dados"></span><span class="bar nodata" title="15/09/2026: sem dados"></span><span class="bar nodata" title="16/09/2026: sem dados"></span><span class="bar nodata" title="17/09/2026: sem dados"></span><span class="bar nodata" title="18/09/2026: sem dados"></span><span class="bar nodata" title="19/09/2026: sem dados"></span><span class="bar nodata" title="20/09/2026: sem dados"></span><span class="bar nodata" title="21/09/2026: sem dados"></span><span class="bar nodata" title="22/09/2026: sem dados"></span><span class="bar nodata" title="23/09/2026: sem dados"></span><span class="bar nodata" title="24/09/2026: sem dados"></span><span class="bar nodata" title="25/09/2026: sem dados"></span><span class="bar nodata" title="26/09/2026: sem dados"></span><span class="bar nodata" title="27/09/2026: sem dados"></span><span class="bar nodata" title="28/09/2026: sem dados"></span><span class="bar nodata" title="29/09/2026: sem dados"></span><span class="bar nodata" title="30/09/2026: sem dados"></span><span class="bar nodata" title="01/10/2026: sem dados"></span><span class="bar nodata" title="02/10/2026: sem dados"></span><span class="bar nodata" title="03/10/2026: sem dados"></span><span class="bar nodata" title="04/10/2026: sem dados"></span><span class="bar nodata" title="05/10/2026: sem dados"></span><span class="bar nodata" title="06/10/2026: sem dados"></span><span class="bar nodata" title="07/10/2026: sem dados"></span><span class="bar nodata" title="08/10/2026: sem dados"></span><span class="bar nodata" title="09/10/2026: sem dados"></span><span class="bar nodata" title="10/10/2026: sem dados"></span><span class="bar nodata" title="11/10/2026: sem dados"></span><span class="bar nodata" title="12/10/2026: sem dados"></span><span class="bar nodata" title="13/10/2026: sem dados"></span><span class="bar nodata" title="14/10/2026: sem dados"></span><span class="bar nodata" title="15/10/2026: sem dados"></span><span class="bar nodata" title="16/10/2026: sem dados"></span><span class="bar nodata" title="17/10/2026: sem dados"></span><span class="bar nodata" title="18/10/2026: sem dados"></span><span class="bar nodata" title="19/10/2026: sem dados"></span><span class="bar nodata" title="20/10/2026: sem dados"></span><span class="bar nodata" title="21/10/2026: sem dados"></span><span class="bar nodata" title="22/10/2026: sem dados"></span><span class="bar nodata" title="23/10/2026: sem dados"></span><span class="bar nodata" title="24/10/2026: sem dados"></span><span class="bar nodata" title="25/10/2026: sem dados"></span><span class="bar nodata" title="26/10/2026: sem dados"></span><span class="bar nodata" title="27/10/2026: sem dados"></span><span class="bar nodata" title="28/10/2026: sem dados"></span><span class="bar nodata" title="29/10/2026: sem dados"></span><span class="bar nodata" title="30/10/2026: sem dados"></span><span class="bar nodata" title="31/10/2026: sem dados"></span><span class="bar nodata" title="01/11/2026: sem dados"></span><span class="bar nodata" title="02/11/2026: sem dados"></span><span class="bar nodata" title="03/11/2026: sem dados"></span><span class="bar nodata" title="04/11/2026: sem dados"></span><span class="bar nodata" title="05/11/2026: sem dados"></span><span class="bar nodata" title="06/11/2026: sem dados"></span><span class="bar nodata" title="07/11/2026: sem dados"></span><span class="bar nodata" title="08/11/2026: sem dados"></span><span class="bar nodata" title="09/11/2026: sem dados"></span><span class="bar nodata" title="10/11/2026: sem dados"></span><span class="bar nodata" title="11/11/2026: sem dados"></span><span class="bar nodata" title="12/11/2026: sem dados"></span><span class="bar nodata" title="13/11/2026: sem dados"></span><span class="bar nodata" title="14/11/2026: sem dados"></span><span class="bar nodata" title="15/11/2026: sem dados"></span><span class="bar nodata" title="16/11/2026: sem dados"></span><span class="bar nodata" title="17/11/2026: sem dados"></span><span class="bar nodata" title="18/11/2026: sem dados"></span><span class="bar nodata" title="19/11/2026: sem dados"></span><span class="bar nodata" title="20/11/2026: sem dados"></span><span class="bar nodata" title="21/11/2026: sem dados"></span><span class="bar nodata" title="22/11/2026: sem dados"></span><span class="bar nodata" title="23/11/2026: sem dados"></span><span class="bar nodata" title="24/11/2026: sem dados"></span><span class="bar nodata" title="25/11/2026: sem dados"></span><span class="bar nodata" title="26/11/2026: sem dados"></span><span class="bar nodata" title="27/11/2026: sem dados"></span><span class="bar nodata" title="28/11/2026: sem dados"></span><span class="bar nodata" title="29/11/2026: sem dados"></span><span class="bar nodata" title="30/11/2026: sem dados"></span><span class="bar nodata" title="01/12/2026: sem dados"></span><span class="bar nodata" title="02/12/2026: sem dados"></span><span class="bar nodata" title="03/12/2026: sem dados"></span><span class="bar nodata" title="04/12/2026: sem dados"></span><span class="bar ok" title="05/12/2026: 100.0 % (4 checks)"></span><span class="bar ok" title="06/12/2026: 100.0 % (4 checks)"></span></div>
+      <div class="axis">
+        <span>
+          <span class="wide">90 dias atrás</span>
+          <span class="narrow">30 dias atrás</span>
+        </span>
+        <span class="summary">100.00 % uptime · mediana 243 ms · última verificação 06/12 20:49 UTC</span>
+        <span>Hoje</span>
+      </div>
+    </section>
+    <section class="target">
+      <div class="head">
+        <a href="https://algory.osmio.tech/" rel="noopener">algory</a>
+        <span class="status up">
+          Operacional
+        </span>
+      </div>
+      <div class="bars"><span class="bar nodata" title="08/09/2026: sem dados"></span><span class="bar nodata" title="09/09/2026: sem dados"></span><span class="bar nodata" title="10/09/2026: sem dados"></span><span class="bar nodata" title="11/09/2026: sem dados"></span><span class="bar nodata" title="12/09/2026: sem dados"></span><span class="bar nodata" title="13/09/2026: sem dados"></span><span class="bar nodata" title="14/09/2026: sem dados"></span><span class="bar nodata" title="15/09/2026: sem dados"></span><span class="bar nodata" title="16/09/2026: sem dados"></span><span class="bar nodata" title="17/09/2026: sem dados"></span><span class="bar nodata" title="18/09/2026: sem dados"></span><span class="bar nodata" title="19/09/2026: sem dados"></span><span class="bar nodata" title="20/09/2026: sem dados"></span><span class="bar nodata" title="21/09/2026: sem dados"></span><span class="bar nodata" title="22/09/2026: sem dados"></span><span class="bar nodata" title="23/09/2026: sem dados"></span><span class="bar nodata" title="24/09/2026: sem dados"></span><span class="bar nodata" title="25/09/2026: sem dados"></span><span class="bar nodata" title="26/09/2026: sem dados"></span><span class="bar nodata" title="27/09/2026: sem dados"></span><span class="bar nodata" title="28/09/2026: sem dados"></span><span class="bar nodata" title="29/09/2026: sem dados"></span><span class="bar nodata" title="30/09/2026: sem dados"></span><span class="bar nodata" title="01/10/2026: sem dados"></span><span class="bar nodata" title="02/10/2026: sem dados"></span><span class="bar nodata" title="03/10/2026: sem dados"></span><span class="bar nodata" title="04/10/2026: sem dados"></span><span class="bar nodata" title="05/10/2026: sem dados"></span><span class="bar nodata" title="06/10/2026: sem dados"></span><span class="bar nodata" title="07/10/2026: sem dados"></span><span class="bar nodata" title="08/10/2026: sem dados"></span><span class="bar nodata" title="09/10/2026: sem dados"></span><span class="bar nodata" title="10/10/2026: sem dados"></span><span class="bar nodata" title="11/10/2026: sem dados"></span><span class="bar nodata" title="12/10/2026: sem dados"></span><span class="bar nodata" title="13/10/2026: sem dados"></span><span class="bar nodata" title="14/10/2026: sem dados"></span><span class="bar nodata" title="15/10/2026: sem dados"></span><span class="bar nodata" title="16/10/2026: sem dados"></span><span class="bar nodata" title="17/10/2026: sem dados"></span><span class="bar nodata" title="18/10/2026: sem dados"></span><span class="bar nodata" title="19/10/2026: sem dados"></span><span class="bar nodata" title="20/10/2026: sem dados"></span><span class="bar nodata" title="21/10/2026: sem dados"></span><span class="bar nodata" title="22/10/2026: sem dados"></span><span class="bar nodata" title="23/10/2026: sem dados"></span><span class="bar nodata" title="24/10/2026: sem dados"></span><span class="bar nodata" title="25/10/2026: sem dados"></span><span class="bar nodata" title="26/10/2026: sem dados"></span><span class="bar nodata" title="27/10/2026: sem dados"></span><span class="bar nodata" title="28/10/2026: sem dados"></span><span class="bar nodata" title="29/10/2026: sem dados"></span><span class="bar nodata" title="30/10/2026: sem dados"></span><span class="bar nodata" title="31/10/2026: sem dados"></span><span class="bar nodata" title="01/11/2026: sem dados"></span><span class="bar nodata" title="02/11/2026: sem dados"></span><span class="bar nodata" title="03/11/2026: sem dados"></span><span class="bar nodata" title="04/11/2026: sem dados"></span><span class="bar nodata" title="05/11/2026: sem dados"></span><span class="bar nodata" title="06/11/2026: sem dados"></span><span class="bar nodata" title="07/11/2026: sem dados"></span><span class="bar nodata" title="08/11/2026: sem dados"></span><span class="bar nodata" title="09/11/2026: sem dados"></span><span class="bar nodata" title="10/11/2026: sem dados"></span><span class="bar nodata" title="11/11/2026: sem dados"></span><span class="bar nodata" title="12/11/2026: sem dados"></span><span class="bar nodata" title="13/11/2026: sem dados"></span><span class="bar nodata" title="14/11/2026: sem dados"></span><span class="bar nodata" title="15/11/2026: sem dados"></span><span class="bar nodata" title="16/11/2026: sem dados"></span><span class="bar nodata" title="17/11/2026: sem dados"></span><span class="bar nodata" title="18/11/2026: sem dados"></span><span class="bar nodata" title="19/11/2026: sem dados"></span><span class="bar nodata" title="20/11/2026: sem dados"></span><span class="bar nodata" title="21/11/2026: sem dados"></span><span class="bar nodata" title="22/11/2026: sem dados"></span><span class="bar nodata" title="23/11/2026: sem dados"></span><span class="bar nodata" title="24/11/2026: sem dados"></span><span class="bar nodata" title="25/11/2026: sem dados"></span><span class="bar nodata" title="26/11/2026: sem dados"></span><span class="bar nodata" title="27/11/2026: sem dados"></span><span class="bar nodata" title="28/11/2026: sem dados"></span><span class="bar nodata" title="29/11/2026: sem dados"></span><span class="bar nodata" title="30/11/2026: sem dados"></span><span class="bar nodata" title="01/12/2026: sem dados"></span><span class="bar nodata" title="02/12/2026: sem dados"></span><span class="bar nodata" title="03/12/2026: sem dados"></span><span class="bar nodata" title="04/12/2026: sem dados"></span><span class="bar ok" title="05/12/2026: 100.0 % (4 checks)"></span><span class="bar ok" title="06/12/2026: 100.0 % (4 checks)"></span></div>
+      <div class="axis">
+        <span>
+          <span class="wide">90 dias atrás</span>
+          <span class="narrow">30 dias atrás</span>
+        </span>
+        <span class="summary">100.00 % uptime · mediana 232 ms · última verificação 06/12 20:49 UTC</span>
+        <span>Hoje</span>
+      </div>
+    </section>
+  
+  <div class="legend">
+    <span><i class="bar ok"></i>100 %</span>
+    <span><i class="bar partial"></i>90–99 %</span>
+    <span><i class="bar outage"></i>abaixo de 90 %</span>
+    <span><i class="bar nodata"></i>sem verificação</span>
+  </div>
+  <footer>
+    Atualizado em 06/12/2026 20:49 UTC. Verificação a cada ~15 min
+    pelo GitHub Actions; o agendador pode atrasar ou pular execuções, e dias cinza
+    não tiveram nenhuma verificação. · <a href="https://github.com/morigan-cybsec/uptime-monitor" rel="noopener">código</a>
+  </footer>
+</main>
+</body>
+</html>
